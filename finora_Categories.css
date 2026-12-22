@@ -1,0 +1,546 @@
+/* =========================================
+   FINORA - CATEGORIES
+   Synced with Dashboard, Transactions & Wallet Styles
+   Mobile-Friendly | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Categories Content Layout */
+.categories-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.categories-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+/* 2. Welcome Section */
+.categories-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.categories-welcome h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.categories-welcome p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.add-category-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.add-category-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 3. Summary Cards Grid */
+.categories-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 4. Add / Edit Category Form */
+.category-form-section[hidden] {
+    display: none !important;
+}
+
+.close-form-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.close-form-btn:hover {
+    border-color: var(--expense);
+    color: var(--expense);
+}
+
+#category-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+#category-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+#category-form .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+#category-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+#category-form input,
+#category-form select,
+#category-form textarea,
+.category-search-box input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+#category-form input,
+#category-form select,
+.category-search-box input {
+    min-height: 44px;
+}
+
+#category-form input:focus,
+#category-form select:focus,
+#category-form textarea:focus,
+.category-search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+#category-form input::placeholder,
+#category-form textarea::placeholder,
+.category-search-box input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+#category-form select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+#category-form textarea {
+    resize: vertical;
+    min-height: 80px;
+    line-height: 1.7;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.submit-category-btn,
+.reset-category-btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.submit-category-btn {
+    border: none;
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.submit-category-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.reset-category-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.reset-category-btn:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+}
+
+/* 5. Filter Toolbar & Tabs */
+.categories-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.category-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.category-tab {
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input-bg);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.category-tab:hover {
+    border-color: var(--primary);
+    color: var(--text);
+}
+
+.category-tab.active {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.category-search-box {
+    min-width: 240px;
+    flex: 0 1 320px;
+}
+
+/* 6. Categories Group & Cards Grid */
+.categories-group-section[hidden] {
+    display: none !important;
+}
+
+.group-count-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.group-count-badge.expense {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--expense);
+}
+
+.group-count-badge.income {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--income);
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.categories-grid:empty {
+    display: none;
+}
+
+.category-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    border-color: var(--primary);
+    background: var(--card-hover);
+    transform: translateY(-3px);
+}
+
+.category-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.category-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.category-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.category-titles {
+    min-width: 0;
+}
+
+.category-titles h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.category-titles span {
+    display: block;
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.category-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.category-badge.default {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--muted);
+}
+
+.category-badge.custom {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--primary);
+}
+
+.category-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.category-stats {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.category-stats span {
+    font-size: 11.5px;
+    color: var(--muted);
+}
+
+.category-stats strong {
+    font-size: 12.5px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.category-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+.cat-action-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--card);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.cat-action-btn.edit:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.cat-action-btn.delete:hover {
+    border-color: var(--expense);
+    color: var(--expense);
+}
+
+/* 7. Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 36px 20px;
+    color: var(--muted);
+}
+
+.empty-state[hidden] {
+    display: none !important;
+}
+
+.empty-state span {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.empty-state h3 {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.empty-state p {
+    font-size: 12.5px;
+}
+
+/* 8. Responsive - Tablet */
+@media screen and (max-width: 1100px) {
+    .categories-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 9. Responsive - Mobile */
+@media screen and (max-width: 768px) {
+    .categories-content {
+        gap: 18px;
+    }
+
+    .categories-welcome {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .add-category-btn {
+        width: 100%;
+    }
+
+    .categories-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .categories-grid,
+    #category-form {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .categories-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .category-tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+
+    .category-tab {
+        flex: 0 0 auto;
+        font-size: 12.5px;
+        padding: 8px 14px;
+    }
+
+    .category-search-box {
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+    }
+
+    .category-card {
+        padding: 16px;
+    }
+}
+
+/* 10. Responsive - Small Mobile */
+@media screen and (max-width: 480px) {
+    .categories-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .category-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

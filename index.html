@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=./finora_Dashboard.html">
+    <title>Finora | در حال ورود به داشبورد...</title>
+    <script>
+        window.location.replace("./finora_Dashboard.html");
+    </script>
+</head>
+<body style="background: #0B1120; color: #F8FAFC; font-family: system-ui, sans-serif; display: grid; place-items: center; height: 100vh; margin: 0;">
+    <p>در حال انتقال به داشبورد... <a href="./finora_Dashboard.html" style="color: #10B981;">ورود مستقیم</a></p>
+</body>
+</html><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | مدیریت هوشمند مالی شخصی</title>
+
+    <meta name="description" content="Finora - مدیریت هوشمند درآمدها، هزینه‌ها، حساب‌ها و گزارش‌های مالی شخصی">
+
+    <link rel="manifest" href="/manifest.json">
+
+    <style>
+        /* Typography */
+        @font-face {
+            font-family: "IRAN Sharp";
+            src: url("assets/fonts/IRANSharp.woff2") format("woff2");
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        /* Theme Variables */
+        :root {
+            --bg: #0B1120;
+            --card: #151F32;
+            --card-hover: #1B2940;
+            --primary: #10B981;
+            --primary-hover: #059669;
+            --text: #E2E8F0;
+            --muted: #94A3B8;
+            --border: #263449;
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+            --radius: 18px;
+            --transition: 0.25s ease;
+        }
+
+        html[data-theme="light"],
+        body.light-theme {
+            --bg: #F5F7FA;
+            --card: #FFFFFF;
+            --card-hover: #F8FAFC;
+            --primary: #059669;
+            --primary-hover: #047857;
+            --text: #172033;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "IRAN Sharp", Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background var(--transition), color var(--transition);
+        }
+
+        /* Subtle green glow background */
+        body::before {
+            content: "";
+            position: fixed;
+            top: -140px;
+            inset-inline-start: 50%;
+            transform: translateX(50%);
+            width: min(680px, 110vw);
+            height: 420px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        html[dir="ltr"] body::before {
+            transform: translateX(-50%);
+        }
+
+        /* Top Navigation */
+        .landing-header {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .brand h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .brand span {
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .control-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Hero Section */
+        .hero-wrapper {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 24px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 32px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .hero-text {
+            max-width: 720px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .hero-text h2 {
+            font-size: clamp(26px, 4.5vw, 44px);
+            font-weight: 800;
+            line-height: 1.35;
+            color: var(--text);
+        }
+
+        .hero-text p {
+            font-size: clamp(14px, 1.8vw, 16.5px);
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #FFFFFF;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 18px;
+            text-align: start;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            background: var(--card-hover);
+            transform: translateY(-3px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .feature-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        .landing-footer {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 18px 24px 24px;
+            font-size: 12px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* Tablet */
+        @media screen and (max-width: 960px) {
+            .features-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Mobile */
+        @media screen and (max-width: 600px) {
+            .landing-header {
+                padding: 16px;
+            }
+
+            .brand h1 {
+                font-size: 20px;
+            }
+
+            .hero-wrapper {
+                padding: 16px 16px 36px;
+                gap: 24px;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .feature-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="landing-header">
+        <div class="brand">
+            <h1>FINORA</h1>
+            <span>Personal Finance</span>
+        </div>
+
+        <div class="header-controls">
+            <button type="button" class="control-btn" id="language-btn">EN</button>
+            <button type="button" class="control-btn" id="theme-btn">تم روشن</button>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="hero-wrapper">
+
+        <div class="hero-text">
+            <span class="hero-badge" data-i18n="badge">مدیریت هوشمند مالی شخصی</span>
+            <h2 data-i18n="heroTitle">همه امور مالی شما، یک‌جا، ساده و همیشه در دسترس</h2>
+            <p data-i18n="heroDesc">
+                درآمدها، هزینه‌ها، حساب‌های بانکی و دسته‌بندی‌های خود را با دقت ثبت کنید، روند مصرف ماهانه را تحلیل کنید و در هر لحظه گزارش‌های شفاف بگیرید.
+            </p>
+        </div>
+
+        <div class="hero-actions">
+            <a href="finora_Dashboard.html" class="btn-primary" data-i18n="enterDashboard">ورود به داشبورد</a>
+            <a href="finora_Transaction.html" class="btn-secondary" data-i18n="addFirstTx">ثبت تراکنش جدید</a>
+        </div>
+
+        <!-- Quick Feature Links -->
+        <section class="features-grid">
+            <a href="finora_Dashboard.html" class="feature-card">
+                <div class="feature-icon">▦</div>
+                <h3 data-i18n="f1Title">داشبورد یکپارچه</h3>
+                <p data-i18n="f1Desc">نمای کلی از موجودی، درآمد و هزینه‌ها در یک نگاه ساده و سریع.</p>
+            </a>
+
+            <a href="finora_Transaction.html" class="feature-card">
+                <div class="feature-icon">⇄</div>
+                <h3 data-i18n="f2Title">مدیریت تراکنش‌ها</h3>
+                <p data-i18n="f2Desc">ثبت، ویرایش، جست‌وجو و انتقال بین حساب‌ها با به‌روزرسانی خودکار موجودی.</p>
+            </a>
+
+            <a href="finora_Analysis.html" class="feature-card">
+                <div class="feature-icon">▥</div>
+                <h3 data-i18n="f3Title">تحلیل و پیش‌بینی</h3>
+                <p data-i18n="f3Desc">بررسی نرخ پس‌انداز، سهم دسته‌بندی‌ها و پیش‌بینی هزینه‌های پایان ماه.</p>
+            </a>
+
+            <a href="finora_Reports.html" class="feature-card">
+                <div class="feature-icon">▤</div>
+                <h3 data-i18n="f4Title">گزارش و خروجی</h3>
+                <p data-i18n="f4Desc">تولید گزارش‌های دقیق با فیلتر تاریخ، خروجی CSV و نسخه آماده چاپ.</p>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <span data-i18n="footerText">Finora — دستیار مدیریت مالی شخصی</span>
+    </footer>
+
+    <script>
+        "use strict";
+
+        const translations = {
+            fa: {
+                badge: "مدیریت هوشمند مالی شخصی",
+                heroTitle: "همه امور مالی شما، یک‌جا، ساده و همیشه در دسترس",
+                heroDesc: "درآمدها، هزینه‌ها، حساب‌های بانکی و دسته‌بندی‌های خود را با دقت ثبت کنید، روند مصرف ماهانه را تحلیل کنید و در هر لحظه گزارش‌های شفاف بگیرید.",
+                enterDashboard: "ورود به داشبورد",
+                addFirstTx: "ثبت تراکنش جدید",
+                f1Title: "داشبورد یکپارچه",
+                f1Desc: "نمای کلی از موجودی، درآمد و هزینه‌ها در یک نگاه ساده و سریع.",
+                f2Title: "مدیریت تراکنش‌ها",
+                f2Desc: "ثبت، ویرایش، جست‌وجو و انتقال بین حساب‌ها با به‌روزرسانی خودکار موجودی.",
+                f3Title: "تحلیل و پیش‌بینی",
+                f3Desc: "بررسی نرخ پس‌انداز، سهم دسته‌بندی‌ها و پیش‌بینی هزینه‌های پایان ماه.",
+                f4Title: "گزارش و خروجی",
+                f4Desc: "تولید گزارش‌های دقیق با فیلتر تاریخ، خروجی CSV و نسخه آماده چاپ.",
+                footerText: "Finora — دستیار مدیریت مالی شخصی",
+                lightMode: "تم روشن",
+                darkMode: "تم تاریک"
+            },
+            en: {
+                badge: "Smart Personal Finance",
+                heroTitle: "All your finances in one clean, accessible place",
+                heroDesc: "Track your income, expenses, bank accounts, and categories with clarity, analyze monthly spending trends, and export reports anytime.",
+                enterDashboard: "Open Dashboard",
+                addFirstTx: "Add Transaction",
+                f1Title: "Unified Dashboard",
+                f1Desc: "A quick overview of your balance, income, and expenses at a glance.",
+                f2Title: "Transactions Control",
+                f2Desc: "Add, edit, filter, and transfer between accounts with live balance sync.",
+                f3Title: "Smart Analysis",
+                f3Desc: "Monitor savings rate, category shares, and end-of-month projections.",
+                f4Title: "Reports & Export",
+                f4Desc: "Generate date-filtered reports ready for CSV export or printing.",
+                footerText: "Finora — Personal Finance Assistant",
+                lightMode: "Light Mode",
+                darkMode: "Dark Mode"
+            }
+        };
+
+        let currentLang =
+            localStorage.getItem("finora-language") ||
+            localStorage.getItem("finora_language") ||
+            "fa";
+
+        const langBtn = document.getElementById("language-btn");
+        const themeBtn = document.getElementById("theme-btn");
+
+        function updateThemeBtn() {
+            const isLight = document.documentElement.dataset.theme === "light";
+            themeBtn.textContent = isLight
+                ? translations[currentLang].darkMode
+                : translations[currentLang].lightMode;
+        }
+
+        function applyTheme(theme) {
+            const safeTheme = theme === "light" ? "light" : "dark";
+            document.documentElement.dataset.theme = safeTheme;
+            document.body.classList.toggle("light-theme", safeTheme === "light");
+            localStorage.setItem("finora-theme", safeTheme);
+            localStorage.setItem("finora_theme", safeTheme);
+            updateThemeBtn();
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === "fa" ? "rtl" : "ltr";
+
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+
+            langBtn.textContent = currentLang === "fa" ? "EN" : "FA";
+            localStorage.setItem("finora-language", currentLang);
+            localStorage.setItem("finora_language", currentLang);
+            updateThemeBtn();
+        }
+
+        langBtn.addEventListener("click", () => {
+            currentLang = currentLang === "fa" ? "en" : "fa";
+            applyLanguage();
+        });
+
+        themeBtn.addEventListener("click", () => {
+            const isLight = document.documentElement.dataset.theme === "light";
+            applyTheme(isLight ? "dark" : "light");
+        });
+
+        const savedTheme =
+            localStorage.getItem("finora-theme") ||
+            localStorage.getItem("finora_theme") ||
+            "dark";
+
+        applyTheme(savedTheme);
+        applyLanguage();
+    </script>
+
+</body>
+</html>

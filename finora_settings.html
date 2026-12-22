@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | تنظیمات</title>
+
+    <meta name="description" content="Finora - تنظیمات حساب کاربری، نمایش ارز، هشدارهای مالی و مدیریت داده‌ها">
+
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Dashboard & Global Styles -->
+    <link rel="stylesheet" href="finora_Dashboard.css">
+
+    <!-- Settings Specific Styles -->
+    <link rel="stylesheet" href="finora_settings.css">
+</head>
+
+<body>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="logo">
+                <h1>FINORA</h1>
+                <span>Personal Finance</span>
+            </div>
+
+            <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="بستن منو">
+                ×
+            </button>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="finora_Dashboard.html" class="nav-item">
+                <span>▦</span>
+                <span data-i18n="dashboard">داشبورد</span>
+            </a>
+
+            <a href="finora_Transaction.html" class="nav-item">
+                <span>⇄</span>
+                <span data-i18n="transactions">تراکنش‌ها</span>
+            </a>
+
+            <a href="finora_wallet.html" class="nav-item">
+                <span>▣</span>
+                <span data-i18n="accounts">حساب‌ها و کیف پول‌ها</span>
+            </a>
+
+            <!-- Categories Dropdown Menu -->
+            <div class="nav-dropdown">
+                <div class="nav-item nav-dropdown-toggle">
+                    <a href="finora_Categories.html?tab=all" class="nav-toggle-main">
+                        <span>◈</span>
+                        <span data-i18n="categories">دسته‌بندی‌ها</span>
+                    </a>
+                    <button type="button" class="nav-arrow-btn" onclick="this.closest('.nav-dropdown').classList.toggle('open')" aria-label="باز کردن زیرمنو">
+                        <span class="nav-arrow">▾</span>
+                    </button>
+                </div>
+
+                <div class="nav-submenu">
+                    <a href="finora_Categories.html?tab=all" class="nav-subitem" data-i18n="navAllCategories">همه دسته‌بندی‌ها</a>
+                    <a href="finora_Categories.html?tab=expense" class="nav-subitem" data-i18n="navExpenseCategories">دسته‌های هزینه</a>
+                    <a href="finora_Categories.html?tab=income" class="nav-subitem" data-i18n="navIncomeCategories">دسته‌های درآمد</a>
+                </div>
+            </div>
+
+            <a href="finora_Analysis.html" class="nav-item">
+                <span>▥</span>
+                <span data-i18n="analysis">تحلیل مالی</span>
+            </a>
+
+            <a href="finora_Reports.html" class="nav-item">
+                <span>▤</span>
+                <span data-i18n="reports">گزارش‌های مالی</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="finora_settings.html" class="nav-item active">
+                <span>⚙</span>
+                <span data-i18n="settings">تنظیمات</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+        <header class="topbar">
+
+            <div class="topbar-start">
+                <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="page-title">
+                    <h2 data-i18n="settings">تنظیمات</h2>
+                    <p data-i18n="settingsDescription">شخصی‌سازی پروفایل، نمایش مبالغ، هشدارها و مدیریت داده‌های برنامه</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="language-btn" id="language-btn">
+                    EN
+                </button>
+
+                <button type="button" class="theme-btn">
+                    تم روشن
+                </button>
+
+                <div class="notification-wrapper" id="notification-wrapper">
+                    <button type="button" class="notification-btn" id="notification-btn" aria-expanded="false">
+                        <span data-i18n="notifications">اعلان‌ها</span>
+                        <span class="notification-badge" id="notification-badge" hidden>۰</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notification-panel" hidden>
+                        <div class="notification-dropdown-header">
+                            <strong data-i18n="notifications">اعلان‌ها</strong>
+                        </div>
+                        <div class="notification-list" id="notification-list"></div>
+                    </div>
+                </div>
+
+                <div class="user-profile">
+                    <span class="user-avatar" id="topbar-user-avatar">U</span>
+                    <span id="topbar-user-name" data-i18n="user">کاربر</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= SETTINGS CONTENT ================= -->
+        <section class="settings-content">
+
+            <!-- Status Toast Message -->
+            <div class="settings-toast" id="settings-toast" hidden></div>
+
+            <!-- 1. User Profile Settings -->
+            <section class="dashboard-card settings-card">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="profileSettingsTitle">پروفایل کاربری</h3>
+                        <p data-i18n="profileSettingsDesc">اطلاعات نمایشی شما در نوار بالای برنامه</p>
+                    </div>
+                </div>
+
+                <form id="profile-settings-form" class="settings-form-grid">
+                    <div class="form-group">
+                        <label for="setting-user-name" data-i18n="userNameLabel">نام نمایشی</label>
+                        <input
+                            type="text"
+                            id="setting-user-name"
+                            placeholder="مثلاً محمد حسین"
+                            data-i18n-placeholder="userNamePlaceholder"
+                            maxlength="40">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-user-email" data-i18n="userEmailLabel">ایمیل (اختیاری)</label>
+                        <input
+                            type="email"
+                            id="setting-user-email"
+                            placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-user-avatar" data-i18n="userAvatarLabel">حرف یا نماد آواتار</label>
+                        <input
+                            type="text"
+                            id="setting-user-avatar"
+                            placeholder="U"
+                            maxlength="2">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="save-settings-btn" data-i18n="saveChanges">ذخیره تغییرات</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 2. Preferences & Financial Defaults -->
+            <section class="dashboard-card settings-card">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="preferencesTitle">تنظیمات مالی و نمایش</h3>
+                        <p data-i18n="preferencesDesc">نحوه نمایش مبالغ، سقف هزینه ماهانه و پیش‌فرض‌های ثبت تراکنش</p>
+                    </div>
+                </div>
+
+                <form id="preferences-settings-form" class="settings-form-grid">
+                    <div class="form-group">
+                        <label for="setting-currency-display" data-i18n="currencyDisplayLabel">نحوه نمایش ارز</label>
+                        <select id="setting-currency-display">
+                            <option value="dual" data-i18n="currencyDual">ریال و تومان (هر دو)</option>
+                            <option value="rial" data-i18n="currencyRial">فقط ریال</option>
+                            <option value="toman" data-i18n="currencyToman">فقط تومان</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-default-tx-type" data-i18n="defaultTxTypeLabel">نوع پیش‌فرض تراکنش</label>
+                        <select id="setting-default-tx-type">
+                            <option value="expense" data-i18n="expense">هزینه</option>
+                            <option value="income" data-i18n="income">درآمد</option>
+                            <option value="transfer" data-i18n="transfer">انتقال بین حساب‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="setting-monthly-limit" data-i18n="monthlyLimitLabel">سقف هزینه ماهانه (ریال)</label>
+                        <input
+                            type="number"
+                            id="setting-monthly-limit"
+                            min="0"
+                            step="1000"
+                            placeholder="۰ (غیرفعال)">
+                    </div>
+
+                    <div class="form-group switch-group full-width">
+                        <label class="toggle-label" for="setting-enable-alerts">
+                            <input type="checkbox" id="setting-enable-alerts" checked>
+                            <span class="toggle-text" data-i18n="enableAlertsLabel">فعال بودن هشدارهای سقف هزینه و تراز منفی</span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="save-settings-btn" data-i18n="savePreferences">ذخیره تنظیمات</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 3. Data Management & Backup -->
+            <section class="dashboard-card settings-card data-management-card">
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="dataManagementTitle">مدیریت داده‌ها و پشتیبان‌گیری</h3>
+                        <p data-i18n="dataManagementDesc">از اطلاعات خود فایل پشتیبان JSON بگیرید یا داده‌های ذخیره‌شده را مدیریت کنید.</p>
+                    </div>
+                </div>
+
+                <div class="data-actions-grid">
+                    <div class="data-action-box">
+                        <div>
+                            <h4 data-i18n="backupTitle">دریافت نسخه پشتیبان</h4>
+                            <p data-i18n="backupDesc">ذخیره تمام تراکنش‌ها، حساب‌ها، دسته‌بندی‌ها و تنظیمات در یک فایل JSON</p>
+                        </div>
+                        <button type="button" class="secondary-action-btn" id="export-backup-btn" data-i18n="exportBackup">
+                            دانلود بکاپ
+                        </button>
+                    </div>
+
+                    <div class="data-action-box">
+                        <div>
+                            <h4 data-i18n="restoreTitle">بازیابی نسخه پشتیبان</h4>
+                            <p data-i18n="restoreDesc">بارگذاری فایل بکاپ JSON برای بازگردانی اطلاعات</p>
+                        </div>
+                        <label class="secondary-action-btn file-upload-label" for="import-backup-input" data-i18n="importBackup">
+                            انتخاب فایل
+                        </label>
+                        <input type="file" id="import-backup-input" accept=".json,application/json" hidden>
+                    </div>
+
+                    <div class="data-action-box danger">
+                        <div>
+                            <h4 data-i18n="clearAllTitle">پاکسازی تمام داده‌ها</h4>
+                            <p data-i18n="clearAllDesc">حذف دائمی تمام تراکنش‌ها، تاریخچه و حساب‌های ذخیره‌شده در این مرورگر</p>
+                        </div>
+                        <button type="button" class="danger-action-btn" id="clear-all-data-btn" data-i18n="clearAllData">
+                            پاک کردن همه داده‌ها
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="finora_settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,481 @@
+/* =========================================
+   FINORA - WALLET & ACCOUNT
+   Synced with Dashboard & Transactions Styles
+   Mobile-Friendly | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Layout & Welcome */
+.wallet-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.wallet-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+.wallet-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.wallet-welcome h2 {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.wallet-welcome p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.add-account-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.add-account-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 2. Summary Cards */
+.wallet-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 3. Forms */
+.account-form-section[hidden] {
+    display: none !important;
+}
+
+#account-form,
+#money-operation-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+#account-filter {
+    width: 100%;
+    min-width: 0;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 14px;
+    color: var(--text);
+    outline: none;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.form-group input,
+.form-group select,
+#account-filter {
+    min-height: 44px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+#account-filter:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.8;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.form-group select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+.form-group [data-i18n="currencyUnit"] {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Form Actions */
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.submit-account-btn,
+.submit-operation-btn,
+.reset-account-btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.submit-account-btn,
+.submit-operation-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+}
+
+.submit-account-btn:hover,
+.submit-operation-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.reset-account-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.reset-account-btn:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+}
+
+.close-form-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.close-form-btn:hover {
+    color: var(--expense);
+    border-color: var(--expense);
+}
+
+/* 4. Accounts List */
+#account-filter {
+    width: auto;
+    min-width: 170px;
+    font-size: 12.5px;
+    padding: 10px 12px;
+}
+
+.accounts-container,
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.accounts-container:empty,
+.accounts-grid:empty {
+    display: none;
+}
+
+.account-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    transition: var(--transition);
+}
+
+.account-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.account-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.account-card-header h3 {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.account-type {
+    color: var(--primary);
+    background: rgba(16, 185, 129, 0.12);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.account-balance {
+    color: var(--primary);
+    font-size: clamp(16px, 1.8vw, 21px);
+    font-weight: 800;
+    margin: 18px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.account-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.account-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.account-actions button,
+.delete-history-btn {
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.account-actions .delete-account-btn,
+.delete-history-btn {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--expense);
+    border: 1px solid var(--expense);
+}
+
+.account-actions .delete-account-btn:hover,
+.delete-history-btn:hover {
+    filter: brightness(1.15);
+}
+
+/* 5. History Table */
+.account-history-section {
+    margin-bottom: 0;
+}
+
+.account-history-section .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.account-history-section .table-container[hidden] {
+    display: none !important;
+}
+
+.account-history-section .table-container table,
+#account-history-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.account-history-section .table-container th,
+.account-history-section .table-container td,
+#account-history-table th,
+#account-history-table td {
+    padding: 13px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.account-history-section .table-container td:nth-child(5),
+#account-history-table td:nth-child(5) {
+    white-space: normal;
+    min-width: 120px;
+    max-width: 190px;
+    overflow-wrap: break-word;
+}
+
+.account-history-section .table-container tbody tr:last-child td,
+#account-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.deposit {
+    color: var(--income) !important;
+    font-weight: 700;
+}
+
+.withdrawal {
+    color: var(--expense) !important;
+    font-weight: 700;
+}
+
+/* 6. Empty States */
+.empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.empty-state[hidden] {
+    display: none !important;
+}
+
+.empty-state span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+.empty-state h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* 7. Responsive - Tablet */
+@media screen and (max-width: 1100px) {
+    .wallet-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .accounts-container,
+    .accounts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 8. Responsive - Mobile */
+@media screen and (max-width: 768px) {
+    .wallet-content {
+        gap: 18px;
+    }
+
+    .wallet-welcome {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .add-account-btn {
+        width: 100%;
+    }
+
+    .wallet-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #account-form,
+    #money-operation-form {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .accounts-container,
+    .accounts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .accounts-list-section .section-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #account-filter {
+        width: 100%;
+    }
+
+    .account-card {
+        padding: 16px;
+    }
+}
+
+/* 9. Responsive - Small Mobile */
+@media screen and (max-width: 480px) {
+    .wallet-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+    .account-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

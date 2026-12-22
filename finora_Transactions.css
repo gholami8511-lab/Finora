@@ -1,0 +1,451 @@
+/* =========================================
+   FINORA - TRANSACTIONS
+   Synced with Dashboard Styles
+   Mobile-Friendly | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Layout & Welcome */
+.transactions-content {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.transactions-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+.transactions-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.transactions-welcome h2 {
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.transactions-welcome p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 2. Summary Cards */
+.transaction-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 3. Buttons */
+.add-transaction-btn,
+.submit-transaction-btn,
+.apply-filters-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+}
+
+.add-transaction-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.add-transaction-btn:hover,
+.submit-transaction-btn:hover,
+.apply-filters-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.close-form-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.close-form-btn:hover {
+    color: var(--expense);
+    border-color: var(--expense);
+}
+
+/* 4. Form Section */
+.transaction-form-section[hidden],
+#destination-account-field[hidden],
+#category-field[hidden] {
+    display: none !important;
+}
+
+#transaction-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input,
+.form-group select {
+    min-height: 44px;
+}
+
+.form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.form-group select option,
+.form-group select optgroup {
+    background: var(--card);
+    color: var(--text);
+}
+
+.form-group [data-i18n="currencyUnit"] {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* 5. Form Actions */
+.form-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.submit-transaction-btn,
+.reset-transaction-btn {
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.reset-transaction-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.reset-transaction-btn:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+}
+
+/* 6. Filter Section */
+.filters-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.filters-container input,
+.filters-container select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12.5px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.filters-container input:focus,
+.filters-container select:focus {
+    border-color: var(--primary);
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.apply-filters-btn,
+.reset-filters-btn,
+.export-btn {
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.reset-filters-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.export-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.reset-filters-btn:hover,
+.export-btn:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+}
+
+/* 7. Transactions Table */
+.transactions-table-section .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.transactions-table-section .table-container[hidden] {
+    display: none !important;
+}
+
+.transactions-table-section .table-container table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.transactions-table-section .table-container th,
+.transactions-table-section .table-container td {
+    padding: 13px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.transactions-table-section .table-container td:first-child,
+.transactions-table-section .table-container td:nth-child(7) {
+    white-space: normal;
+    min-width: 120px;
+    max-width: 180px;
+    overflow-wrap: break-word;
+}
+
+.transactions-table-section .table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* 8. Transaction Type Colors */
+.transaction-income {
+    color: var(--income) !important;
+    font-weight: 700;
+}
+
+.transaction-expense {
+    color: var(--expense) !important;
+    font-weight: 700;
+}
+
+.transaction-transfer {
+    color: var(--warning) !important;
+    font-weight: 700;
+}
+
+/* 9. Table Action Buttons */
+.edit-transaction-btn,
+.delete-transaction-btn {
+    padding: 6px 11px;
+    margin: 0 2px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.edit-transaction-btn {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.delete-transaction-btn {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--expense);
+    border: 1px solid var(--expense);
+}
+
+.edit-transaction-btn:hover,
+.delete-transaction-btn:hover {
+    filter: brightness(1.15);
+}
+
+/* 10. Empty State */
+#transactions-empty-state {
+    text-align: center;
+    padding: 35px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#transactions-empty-state[hidden] {
+    display: none !important;
+}
+
+#transactions-empty-state span {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 10px;
+    color: var(--primary);
+}
+
+#transactions-empty-state h3 {
+    color: var(--text);
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* 11. Tablet Responsive */
+@media screen and (max-width: 1100px) {
+    .transaction-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filters-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 12. Mobile Responsive */
+@media screen and (max-width: 768px) {
+    .transactions-content {
+        gap: 18px;
+    }
+
+    .transactions-welcome {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .add-transaction-btn {
+        width: 100%;
+    }
+
+    .transaction-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .filters-container {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .transactions-table-section .section-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .export-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* 13. Small Mobile */
+@media screen and (max-width: 480px) {
+    .transaction-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions,
+    .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .filter-actions button {
+        width: 100%;
+    }
+}

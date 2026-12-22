@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | داشبورد مالی</title>
+
+    <meta name="description" content="Finora - مدیریت و تحلیل هوشمند درآمد و هزینه‌های ماهانه">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="finora_Dashboard.css">
+</head>
+
+<body>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Application -->
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-top">
+                <div class="logo">
+                    <h1>FINORA</h1>
+                    <span>Personal Finance</span>
+                </div>
+
+                <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="بستن منو">
+                    ×
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navigation">
+
+                <a href="finora_Dashboard.html" class="nav-item active">
+                    <span>▦</span>
+                    <span data-i18n="dashboard">داشبورد</span>
+                </a>
+
+                <a href="finora_Transaction.html" class="nav-item">
+                    <span>⇄</span>
+                    <span data-i18n="transactions">تراکنش‌ها</span>
+                </a>
+
+                <a href="finora_wallet.html" class="nav-item">
+                    <span>▣</span>
+                    <span data-i18n="accounts">حساب‌ها و کیف پول‌ها</span>
+                </a>
+
+                <!-- Categories Dropdown Menu -->
+                <div class="nav-dropdown">
+                    <div class="nav-item nav-dropdown-toggle">
+                        <a href="finora_Categories.html?tab=all" class="nav-toggle-main">
+                            <span>◈</span>
+                            <span data-i18n="categories">دسته‌بندی‌ها</span>
+                        </a>
+                        <button type="button" class="nav-arrow-btn" onclick="this.closest('.nav-dropdown').classList.toggle('open')" aria-label="باز کردن زیرمنو">
+                            <span class="nav-arrow">▾</span>
+                        </button>
+                    </div>
+
+                    <div class="nav-submenu">
+                        <a href="finora_Categories.html?tab=all" class="nav-subitem" data-i18n="navAllCategories">همه دسته‌بندی‌ها</a>
+                        <a href="finora_Categories.html?tab=expense" class="nav-subitem" data-i18n="navExpenseCategories">دسته‌های هزینه</a>
+                        <a href="finora_Categories.html?tab=income" class="nav-subitem" data-i18n="navIncomeCategories">دسته‌های درآمد</a>
+                    </div>
+                </div>
+
+                <a href="finora_Analysis.html" class="nav-item">
+                    <span>▥</span>
+                    <span data-i18n="analysis">تحلیل مالی</span>
+                </a>
+
+                <a href="finora_Reports.html" class="nav-item">
+                    <span>▤</span>
+                    <span data-i18n="reports">گزارش‌های مالی</span>
+                </a>
+
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <a href="finora_settings.html" class="nav-item">
+                    <span>⚙</span>
+                    <span data-i18n="settings">تنظیمات</span>
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div class="topbar-start">
+                    <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+
+                    <div class="page-title">
+                        <h2 data-i18n="dashboard">داشبورد</h2>
+                        <p data-i18n="dashboardDescription">نمای کلی وضعیت مالی شما</p>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+
+                    <button type="button" class="language-btn" id="language-btn">
+                        EN
+                    </button>
+
+                    <button type="button" class="theme-btn">
+                        تم روشن
+                    </button>
+
+                    <div class="notification-wrapper" id="notification-wrapper">
+                        <button type="button" class="notification-btn" id="notification-btn" aria-expanded="false">
+                            <span data-i18n="notifications">اعلان‌ها</span>
+                            <span class="notification-badge" id="notification-badge" hidden>۰</span>
+                        </button>
+
+                        <div class="notification-dropdown" id="notification-panel" hidden>
+                            <div class="notification-dropdown-header">
+                                <strong data-i18n="notifications">اعلان‌ها</strong>
+                            </div>
+                            <div class="notification-list" id="notification-list"></div>
+                        </div>
+                    </div>
+
+                    <div class="user-profile">
+                        <span class="user-avatar" id="topbar-user-avatar">U</span>
+                        <span id="topbar-user-name" data-i18n="user">کاربر</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+
+                    <div>
+                        <h2 data-i18n="welcome">خوش آمدید!</h2>
+                        <p data-i18n="welcomeDescription">
+                            وضعیت مالی خود را در یک نگاه بررسی کنید.
+                        </p>
+                    </div>
+
+                    <div class="date-filter">
+                        <label for="financial-period" data-i18n="period">
+                            بازه زمانی:
+                        </label>
+
+                        <select id="financial-period">
+                            <option value="current-month" data-i18n="currentMonth">ماه جاری</option>
+                            <option value="last-month" data-i18n="lastMonth">ماه گذشته</option>
+                            <option value="last-30-days" data-i18n="last30Days">۳۰ روز اخیر</option>
+                            <option value="custom" data-i18n="custom">همه زمان‌ها</option>
+                        </select>
+                    </div>
+
+                </section>
+
+                <!-- Financial Summary -->
+                <section class="financial-summary">
+
+                    <article class="summary-card income-card">
+                        <div class="card-header">
+                            <h3 data-i18n="income">کل درآمد</h3>
+                            <span>↗</span>
+                        </div>
+                        <h2 id="total-income">۰ ریال (۰ تومان)</h2>
+                        <p data-i18n="monthlyIncome">مجموع درآمد در بازه انتخاب‌شده</p>
+                    </article>
+
+                    <article class="summary-card expense-card">
+                        <div class="card-header">
+                            <h3 data-i18n="expense">کل هزینه</h3>
+                            <span>↘</span>
+                        </div>
+                        <h2 id="total-expense">۰ ریال (۰ تومان)</h2>
+                        <p data-i18n="monthlyExpense">مجموع هزینه در بازه انتخاب‌شده</p>
+                    </article>
+
+                    <article class="summary-card balance-card">
+                        <div class="card-header">
+                            <h3 data-i18n="balance">مانده درآمد</h3>
+                            <span>◈</span>
+                        </div>
+                        <h2 id="remaining-balance">۰ ریال (۰ تومان)</h2>
+                        <p data-i18n="remainingIncome">درآمد منهای هزینه‌ها</p>
+                    </article>
+
+                    <article class="summary-card transactions-card">
+                        <div class="card-header">
+                            <h3 data-i18n="count">تعداد تراکنش‌ها</h3>
+                            <span>⇄</span>
+                        </div>
+                        <h2 id="transaction-count">۰</h2>
+                        <p data-i18n="transactionCount">تراکنش‌های ثبت‌شده در این بازه</p>
+                    </article>
+
+                </section>
+
+                <!-- Financial Charts -->
+                <section class="charts-section">
+
+                    <article class="dashboard-card income-expense-chart">
+                        <div class="section-header">
+                            <h3 data-i18n="incomeExpenseChart">درآمد و هزینه</h3>
+                            <select id="dashboard-chart-period" aria-label="بازه نمودار">
+                                <option value="current-month" data-i18n="chartPeriod0">این ماه</option>
+                                <option value="last-month" data-i18n="chartPeriod1">ماه گذشته</option>
+                                <option value="last-6-months" selected data-i18n="chartPeriod2">۶ ماه اخیر</option>
+                                <option value="last-year" data-i18n="chartPeriod3">یک سال اخیر</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder" id="dashboard-trend-chart">
+                            <p data-i18n="incomeExpenseChart">نمودار مقایسه درآمد و هزینه</p>
+                        </div>
+                    </article>
+
+                    <article class="dashboard-card expense-categories">
+                        <div class="section-header">
+                            <h3 data-i18n="expenseCategories">محل مصرف درآمد</h3>
+                        </div>
+                        <div class="chart-placeholder" id="dashboard-expense-chart">
+                            <p data-i18n="expenseCategories">نمودار دسته‌بندی هزینه‌ها</p>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="dashboard-card recent-transactions">
+                    <div class="section-header">
+                        <h3 data-i18n="recentTransactions">آخرین تراکنش‌ها</h3>
+                        <a href="finora_Transaction.html" data-i18n="viewAll">مشاهده همه</a>
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-i18n="title">عنوان</th>
+                                    <th data-i18n="category">دسته‌بندی</th>
+                                    <th data-i18n="account">حساب</th>
+                                    <th data-i18n="date">تاریخ</th>
+                                    <th data-i18n="amount">مبلغ</th>
+                                    <th data-i18n="type">نوع</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-transactions-list">
+                                <tr>
+                                    <td colspan="6" data-i18n="noTransactions">
+                                        هنوز تراکنشی ثبت نشده است.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Accounts Overview -->
+                <section class="dashboard-card accounts-overview">
+                    <div class="section-header">
+                        <h3 data-i18n="accounts">حساب‌ها و کیف پول‌ها</h3>
+                        <a href="finora_wallet.html" data-i18n="viewAll">مشاهده همه</a>
+                    </div>
+                    <div id="accounts-list">
+                        <p data-i18n="noAccounts">هنوز حسابی ثبت نشده است.</p>
+                    </div>
+                </section>
+
+                <!-- Monthly Financial Analysis -->
+                <section class="dashboard-card monthly-analysis">
+                    <div class="section-header">
+                        <h3 data-i18n="analysis">تحلیل مالی ماه</h3>
+                    </div>
+                    <div class="analysis-content">
+                        <div class="analysis-item">
+                            <span data-i18n="expensePercentage">درصد هزینه از درآمد</span>
+                            <strong id="expense-percentage">۰٪</strong>
+                        </div>
+                        <div class="analysis-item">
+                            <span data-i18n="remainingPercentage">درصد درآمد باقی‌مانده</span>
+                            <strong id="remaining-percentage">۰٪</strong>
+                        </div>
+                        <div class="analysis-item">
+                            <span data-i18n="topCategory">بیشترین دسته هزینه</span>
+                            <strong id="top-expense-category">---</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Financial Insights -->
+                <section class="dashboard-card financial-insights">
+                    <div class="section-header">
+                        <h3 data-i18n="insights">نکات مهم مالی</h3>
+                    </div>
+                    <div id="financial-insights-list">
+                        <p data-i18n="noInsights">
+                            پس از ثبت تراکنش‌ها، تحلیل‌های مالی اینجا نمایش داده می‌شوند.
+                        </p>
+                    </div>
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="finora_Dashboard.js"></script>
+
+</body>
+</html>

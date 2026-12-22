@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | گزارش‌های مالی</title>
+
+    <meta name="description" content="Finora - گزارش‌های جامع مالی، فیلتر بازه زمانی و دریافت خروجی CSV و چاپ">
+
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Dashboard & Global Styles -->
+    <link rel="stylesheet" href="finora_Dashboard.css">
+
+    <!-- Reports Specific Styles -->
+    <link rel="stylesheet" href="finora_Reports.css">
+</head>
+
+<body>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="logo">
+                <h1>FINORA</h1>
+                <span>Personal Finance</span>
+            </div>
+
+            <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="بستن منو">
+                ×
+            </button>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="finora_Dashboard.html" class="nav-item">
+                <span>▦</span>
+                <span data-i18n="dashboard">داشبورد</span>
+            </a>
+
+            <a href="finora_Transaction.html" class="nav-item">
+                <span>⇄</span>
+                <span data-i18n="transactions">تراکنش‌ها</span>
+            </a>
+
+            <a href="finora_wallet.html" class="nav-item">
+                <span>▣</span>
+                <span data-i18n="accounts">حساب‌ها و کیف پول‌ها</span>
+            </a>
+
+            <!-- Categories Dropdown Menu -->
+            <div class="nav-dropdown">
+                <div class="nav-item nav-dropdown-toggle">
+                    <a href="finora_Categories.html?tab=all" class="nav-toggle-main">
+                        <span>◈</span>
+                        <span data-i18n="categories">دسته‌بندی‌ها</span>
+                    </a>
+                    <button type="button" class="nav-arrow-btn" onclick="this.closest('.nav-dropdown').classList.toggle('open')" aria-label="باز کردن زیرمنو">
+                        <span class="nav-arrow">▾</span>
+                    </button>
+                </div>
+
+                <div class="nav-submenu">
+                    <a href="finora_Categories.html?tab=all" class="nav-subitem" data-i18n="navAllCategories">همه دسته‌بندی‌ها</a>
+                    <a href="finora_Categories.html?tab=expense" class="nav-subitem" data-i18n="navExpenseCategories">دسته‌های هزینه</a>
+                    <a href="finora_Categories.html?tab=income" class="nav-subitem" data-i18n="navIncomeCategories">دسته‌های درآمد</a>
+                </div>
+            </div>
+
+            <a href="finora_Analysis.html" class="nav-item">
+                <span>▥</span>
+                <span data-i18n="analysis">تحلیل مالی</span>
+            </a>
+
+            <a href="finora_Reports.html" class="nav-item active">
+                <span>▤</span>
+                <span data-i18n="reports">گزارش‌های مالی</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="finora_settings.html" class="nav-item">
+                <span>⚙</span>
+                <span data-i18n="settings">تنظیمات</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+        <header class="topbar">
+
+            <div class="topbar-start">
+                <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="page-title">
+                    <h2 data-i18n="reports">گزارش‌های مالی</h2>
+                    <p data-i18n="reportsDescription">تولید گزارش‌های دقیق، فیلترشده و آماده چاپ یا خروجی CSV</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="language-btn" id="language-btn">
+                    EN
+                </button>
+
+                <button type="button" class="theme-btn">
+                    تم روشن
+                </button>
+
+                <div class="notification-wrapper" id="notification-wrapper">
+                    <button type="button" class="notification-btn" id="notification-btn" aria-expanded="false">
+                        <span data-i18n="notifications">اعلان‌ها</span>
+                        <span class="notification-badge" id="notification-badge" hidden>۰</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notification-panel" hidden>
+                        <div class="notification-dropdown-header">
+                            <strong data-i18n="notifications">اعلان‌ها</strong>
+                        </div>
+                        <div class="notification-list" id="notification-list"></div>
+                    </div>
+                </div>
+
+                <div class="user-profile">
+                    <span class="user-avatar" id="topbar-user-avatar">U</span>
+                    <span id="topbar-user-name" data-i18n="user">کاربر</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= REPORTS CONTENT ================= -->
+        <section class="reports-content">
+
+            <!-- Welcome & Export Actions -->
+            <section class="reports-welcome">
+
+                <div>
+                    <h2 data-i18n="reportsOverviewTitle">مرکز گزارش‌گیری فینورا</h2>
+                    <p data-i18n="reportsOverviewDesc">
+                        بازه زمانی و حساب‌های موردنظر خود را انتخاب کنید تا گزارش خلاصه و جزئیات تراکنش‌ها آماده شود.
+                    </p>
+                </div>
+
+                <div class="reports-actions">
+                    <button type="button" class="export-csv-btn" id="export-report-csv" data-i18n="exportCsv">
+                        خروجی CSV
+                    </button>
+                    <button type="button" class="print-report-btn" id="print-report-btn" data-i18n="printReport">
+                        چاپ / PDF
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Report Filters -->
+            <section class="dashboard-card reports-filter-card">
+
+                <div class="section-header">
+                    <h3 data-i18n="reportFiltersTitle">فیلترهای گزارش</h3>
+                </div>
+
+                <div class="reports-filters-grid">
+
+                    <div class="form-group">
+                        <label for="report-start-date" data-i18n="startDate">از تاریخ</label>
+                        <input type="date" id="report-start-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-end-date" data-i18n="endDate">تا تاریخ</label>
+                        <input type="date" id="report-end-date">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-type" data-i18n="transactionType">نوع تراکنش</label>
+                        <select id="report-type">
+                            <option value="all" data-i18n="allTypes">همه تراکنش‌ها</option>
+                            <option value="income" data-i18n="income">درآمد</option>
+                            <option value="expense" data-i18n="expense">هزینه</option>
+                            <option value="transfer" data-i18n="transfer">انتقال بین حساب‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-account" data-i18n="account">حساب</label>
+                        <select id="report-account">
+                            <option value="all" data-i18n="allAccounts">همه حساب‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="report-category" data-i18n="category">دسته‌بندی</label>
+                        <select id="report-category">
+                            <option value="all" data-i18n="allCategories">همه دسته‌بندی‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-actions">
+                        <button type="button" id="apply-report-filters" class="apply-filters-btn" data-i18n="generateReport">
+                            تولید گزارش
+                        </button>
+                        <button type="button" id="reset-report-filters" class="reset-filters-btn" data-i18n="resetFilters">
+                            حذف فیلترها
+                        </button>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="reports-summary-grid">
+
+                <article class="summary-card income-card">
+                    <div class="card-header">
+                        <h3 data-i18n="totalIncome">کل درآمد</h3>
+                        <span>↗</span>
+                    </div>
+                    <h2 id="report-total-income">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="reportPeriodIncome">جمع درآمد در بازه گزارش</p>
+                </article>
+
+                <article class="summary-card expense-card">
+                    <div class="card-header">
+                        <h3 data-i18n="totalExpenses">کل هزینه</h3>
+                        <span>↘</span>
+                    </div>
+                    <h2 id="report-total-expense">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="reportPeriodExpense">جمع هزینه در بازه گزارش</p>
+                </article>
+
+                <article class="summary-card balance-card">
+                    <div class="card-header">
+                        <h3 data-i18n="netBalance">تراز خالص</h3>
+                        <span>◈</span>
+                    </div>
+                    <h2 id="report-net-balance">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="incomeMinusExpenses">درآمد منهای هزینه‌ها</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="card-header">
+                        <h3 data-i18n="transactionCount">تعداد تراکنش‌ها</h3>
+                        <span>⇄</span>
+                    </div>
+                    <h2 id="report-tx-count">۰</h2>
+                    <p data-i18n="includedInReport">تراکنش‌های لحاظ‌شده در گزارش</p>
+                </article>
+
+            </section>
+
+            <!-- Detailed Report Table -->
+            <section class="dashboard-card reports-table-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="detailedReportTitle">جدول تفصیلی گزارش</h3>
+                        <p id="report-meta-subtitle" data-i18n="detailedReportDesc">فهرست کامل اقلام موجود در گزارش انتخاب‌شده</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="date">تاریخ</th>
+                                <th data-i18n="transactionTitle">عنوان</th>
+                                <th data-i18n="transactionType">نوع</th>
+                                <th data-i18n="category">دسته‌بندی</th>
+                                <th data-i18n="account">حساب</th>
+                                <th data-i18n="amount">مبلغ</th>
+                                <th data-i18n="description">توضیحات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="report-table-body">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="report-empty-state" hidden>
+                    <span>▤</span>
+                    <h3 data-i18n="noReportData">تراکنشی با این فیلترها یافت نشد.</h3>
+                    <p data-i18n="noReportDataHint">فیلترها را تغییر دهید یا بازه زمانی دیگری را انتخاب کنید.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="finora_Reports.js"></script>
+
+</body>
+</html>

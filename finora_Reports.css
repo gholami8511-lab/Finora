@@ -1,0 +1,363 @@
+/* =========================================
+   FINORA - FINANCIAL REPORTS
+   Synced with Dashboard & All Modules
+   Mobile-Friendly | Print-Ready | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Layout & Welcome */
+.reports-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.reports-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+.reports-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.reports-welcome h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.reports-welcome p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.reports-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.export-csv-btn,
+.print-report-btn {
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.export-csv-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+}
+
+.export-csv-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.print-report-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.print-report-btn:hover {
+    background: rgba(16, 185, 129, 0.12);
+    transform: translateY(-2px);
+}
+
+/* 2. Filters Grid */
+.reports-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.reports-filters-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.reports-filters-grid label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.reports-filters-grid input,
+.reports-filters-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 12.5px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.reports-filters-grid input:focus,
+.reports-filters-grid select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.reports-filters-grid select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+.filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.apply-filters-btn,
+.reset-filters-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.apply-filters-btn {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+}
+
+.apply-filters-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.reset-filters-btn {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.reset-filters-btn:hover {
+    background: var(--card-hover);
+    transform: translateY(-2px);
+}
+
+/* 3. Summary Cards */
+.reports-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* 4. Detailed Report Table */
+.reports-table-section .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.reports-table-section .table-container[hidden] {
+    display: none !important;
+}
+
+.reports-table-section table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.reports-table-section th,
+.reports-table-section td {
+    padding: 13px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+}
+
+.reports-table-section td:nth-child(2),
+.reports-table-section td:nth-child(7) {
+    white-space: normal;
+    min-width: 120px;
+    max-width: 200px;
+    overflow-wrap: break-word;
+}
+
+.reports-table-section tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.report-income {
+    color: var(--income) !important;
+    font-weight: 700;
+}
+
+.report-expense {
+    color: var(--expense) !important;
+    font-weight: 700;
+}
+
+.report-transfer {
+    color: var(--warning) !important;
+    font-weight: 700;
+}
+
+/* 5. Empty State */
+#report-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 36px 20px;
+    color: var(--muted);
+}
+
+#report-empty-state[hidden] {
+    display: none !important;
+}
+
+#report-empty-state span {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+#report-empty-state h3 {
+    font-size: 15px;
+    color: var(--text);
+}
+
+#report-empty-state p {
+    font-size: 12.5px;
+}
+
+/* 6. Responsive - Tablet */
+@media screen and (max-width: 1100px) {
+    .reports-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reports-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 7. Responsive - Mobile */
+@media screen and (max-width: 768px) {
+    .reports-content {
+        gap: 18px;
+    }
+
+    .reports-welcome {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .reports-actions {
+        width: 100%;
+    }
+
+    .reports-actions button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .reports-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .reports-filters-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+/* 8. Responsive - Small Mobile */
+@media screen and (max-width: 480px) {
+    .reports-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-actions,
+    .filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reports-actions button,
+    .filter-actions button {
+        width: 100%;
+    }
+}
+
+/* 9. Print / PDF Styles */
+@media print {
+    body {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+    }
+
+    .sidebar,
+    .sidebar-overlay,
+    .topbar,
+    .reports-welcome .reports-actions,
+    .reports-filter-card {
+        display: none !important;
+    }
+
+    .main-content {
+        padding: 0 !important;
+    }
+
+    .dashboard-card,
+    .summary-card {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        border: 1px solid #D1D5DB !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+    }
+
+    .reports-summary-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .reports-table-section .table-container {
+        overflow: visible !important;
+    }
+
+    .reports-table-section table {
+        min-width: 100% !important;
+    }
+
+    .reports-table-section th,
+    .reports-table-section td {
+        color: #111827 !important;
+        border-color: #D1D5DB !important;
+        white-space: normal !important;
+    }
+}

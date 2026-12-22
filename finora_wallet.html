@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | حساب‌ها و کیف پول‌ها</title>
+
+    <meta name="description" content="Finora - مدیریت حساب‌های بانکی، کیف پول‌های نقدی، واریز و برداشت">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="finora_Dashboard.css">
+    <link rel="stylesheet" href="finora_wallet.css">
+</head>
+
+<body>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="logo">
+                <h1>FINORA</h1>
+                <span>Personal Finance</span>
+            </div>
+
+            <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="بستن منو">
+                ×
+            </button>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="finora_Dashboard.html" class="nav-item">
+                <span>▦</span>
+                <span data-i18n="dashboard">داشبورد</span>
+            </a>
+
+            <a href="finora_Transaction.html" class="nav-item">
+                <span>⇄</span>
+                <span data-i18n="transactions">تراکنش‌ها</span>
+            </a>
+
+            <a href="finora_wallet.html" class="nav-item active">
+                <span>▣</span>
+                <span data-i18n="accounts">حساب‌ها و کیف پول‌ها</span>
+            </a>
+
+            <!-- Categories Dropdown Menu -->
+            <div class="nav-dropdown">
+                <div class="nav-item nav-dropdown-toggle">
+                    <a href="finora_Categories.html?tab=all" class="nav-toggle-main">
+                        <span>◈</span>
+                        <span data-i18n="categories">دسته‌بندی‌ها</span>
+                    </a>
+                    <button type="button" class="nav-arrow-btn" onclick="this.closest('.nav-dropdown').classList.toggle('open')" aria-label="باز کردن زیرمنو">
+                        <span class="nav-arrow">▾</span>
+                    </button>
+                </div>
+
+                <div class="nav-submenu">
+                    <a href="finora_Categories.html?tab=all" class="nav-subitem" data-i18n="navAllCategories">همه دسته‌بندی‌ها</a>
+                    <a href="finora_Categories.html?tab=expense" class="nav-subitem" data-i18n="navExpenseCategories">دسته‌های هزینه</a>
+                    <a href="finora_Categories.html?tab=income" class="nav-subitem" data-i18n="navIncomeCategories">دسته‌های درآمد</a>
+                </div>
+            </div>
+
+            <a href="finora_Analysis.html" class="nav-item">
+                <span>▥</span>
+                <span data-i18n="analysis">تحلیل مالی</span>
+            </a>
+
+            <a href="finora_Reports.html" class="nav-item">
+                <span>▤</span>
+                <span data-i18n="reports">گزارش‌های مالی</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="finora_settings.html" class="nav-item">
+                <span>⚙</span>
+                <span data-i18n="settings">تنظیمات</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+        <header class="topbar">
+
+            <div class="topbar-start">
+                <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="page-title">
+                    <h2 data-i18n="accounts">حساب‌ها و کیف پول‌ها</h2>
+                    <p data-i18n="accountsDescription">مدیریت و بررسی موجودی حساب‌های مالی</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="language-btn" id="language-btn">
+                    EN
+                </button>
+
+                <button type="button" class="theme-btn">
+                    تم روشن
+                </button>
+
+                <div class="notification-wrapper" id="notification-wrapper">
+                    <button type="button" class="notification-btn" id="notification-btn" aria-expanded="false">
+                        <span data-i18n="notifications">اعلان‌ها</span>
+                        <span class="notification-badge" id="notification-badge" hidden>۰</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notification-panel" hidden>
+                        <div class="notification-dropdown-header">
+                            <strong data-i18n="notifications">اعلان‌ها</strong>
+                        </div>
+                        <div class="notification-list" id="notification-list"></div>
+                    </div>
+                </div>
+
+                <div class="user-profile">
+                    <span class="user-avatar" id="topbar-user-avatar">U</span>
+                    <span id="topbar-user-name" data-i18n="user">کاربر</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= WALLET CONTENT ================= -->
+        <section class="wallet-content">
+
+            <!-- Welcome Section -->
+            <section class="wallet-welcome">
+
+                <div>
+                    <h2 data-i18n="walletOverview">نمای کلی حساب‌ها</h2>
+                    <p data-i18n="walletOverviewDescription">
+                        تمام حساب‌ها و موجودی مالی خود را در یک مکان مشاهده کنید.
+                    </p>
+                </div>
+
+                <button type="button" class="add-account-btn" id="show-account-form">
+                    <span>+</span>
+                    <span data-i18n="addAccount">افزودن حساب جدید</span>
+                </button>
+
+            </section>
+
+            <!-- Summary Cards -->
+            <section class="wallet-summary">
+
+                <article class="summary-card balance-card">
+                    <div class="card-header">
+                        <h3 data-i18n="totalBalance">مجموع موجودی</h3>
+                        <span>◈</span>
+                    </div>
+                    <h2 id="total-balance">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="allAccountsBalance">مجموع موجودی تمام حساب‌ها</p>
+                </article>
+
+                <article class="summary-card">
+                    <div class="card-header">
+                        <h3 data-i18n="accountsCount">تعداد حساب‌ها</h3>
+                        <span>▣</span>
+                    </div>
+                    <h2 id="accounts-count">۰</h2>
+                    <p data-i18n="registeredAccounts">حساب‌های ثبت‌شده</p>
+                </article>
+
+                <article class="summary-card income-card">
+                    <div class="card-header">
+                        <h3 data-i18n="totalDeposits">مجموع واریزی‌ها</h3>
+                        <span>↗</span>
+                    </div>
+                    <h2 id="total-deposits">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="allDeposits">مجموع واریزی‌های ثبت‌شده</p>
+                </article>
+
+                <article class="summary-card expense-card">
+                    <div class="card-header">
+                        <h3 data-i18n="totalWithdrawals">مجموع برداشت‌ها</h3>
+                        <span>↘</span>
+                    </div>
+                    <h2 id="total-withdrawals">۰ ریال (۰ تومان)</h2>
+                    <p data-i18n="allWithdrawals">مجموع برداشت‌های ثبت‌شده</p>
+                </article>
+
+            </section>
+
+            <!-- Add Account Form -->
+            <section class="dashboard-card account-form-section" id="account-form-section" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="newAccount">افزودن حساب جدید</h3>
+                        <p data-i18n="newAccountDescription">اطلاعات حساب جدید خود را وارد کنید.</p>
+                    </div>
+
+                    <button type="button" class="close-form-btn" id="close-account-form" aria-label="Close form">
+                        ×
+                    </button>
+                </div>
+
+                <form id="account-form">
+
+                    <div class="form-group">
+                        <label for="account-name" data-i18n="accountName">نام حساب</label>
+                        <input
+                            type="text"
+                            id="account-name"
+                            placeholder="مثلاً حساب اصلی"
+                            data-i18n-placeholder="accountNamePlaceholder"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account-type" data-i18n="accountType">نوع حساب</label>
+                        <select id="account-type" required>
+                            <option value="bank" data-i18n="bankAccount">حساب بانکی</option>
+                            <option value="cash" data-i18n="cashWallet">کیف پول نقدی</option>
+                            <option value="other" data-i18n="otherAccount">سایر حساب‌ها</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account-balance" data-i18n="initialBalance">موجودی اولیه</label>
+                        <input
+                            type="number"
+                            id="account-balance"
+                            placeholder="مبلغ را وارد کنید"
+                            data-i18n-placeholder="amountPlaceholder"
+                            min="0"
+                            step="1"
+                            required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="account-description" data-i18n="accountDescription">توضیحات</label>
+                        <textarea
+                            id="account-description"
+                            rows="2"
+                            placeholder="توضیحات حساب..."
+                            data-i18n-placeholder="accountDescriptionPlaceholder"></textarea>
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="submit-account-btn" data-i18n="saveAccount">ذخیره حساب</button>
+                        <button type="reset" class="reset-account-btn" data-i18n="clearForm">پاک کردن فرم</button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- My Accounts List -->
+            <section class="dashboard-card accounts-list-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="myAccounts">حساب‌های من</h3>
+                        <p data-i18n="myAccountsDescription">فهرست حساب‌های مالی ثبت‌شده</p>
+                    </div>
+
+                    <select id="account-filter" aria-label="Filter accounts">
+                        <option value="all" data-i18n="allAccounts">همه حساب‌ها</option>
+                        <option value="bank" data-i18n="bankAccount">حساب بانکی</option>
+                        <option value="cash" data-i18n="cashWallet">کیف پول نقدی</option>
+                        <option value="other" data-i18n="otherAccount">سایر حساب‌ها</option>
+                    </select>
+                </div>
+
+                <div class="accounts-container" id="accounts-list">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div class="empty-state" id="accounts-empty-state" hidden>
+                    <span>▣</span>
+                    <h3 data-i18n="noAccounts">هنوز حسابی ثبت نشده است.</h3>
+                    <p data-i18n="addFirstAccount">اولین حساب مالی خود را اضافه کنید.</p>
+                </div>
+
+            </section>
+
+            <!-- Deposit / Withdrawal Form -->
+            <section class="dashboard-card money-operation-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="moneyOperations">واریز و برداشت</h3>
+                        <p data-i18n="moneyOperationsDescription">عملیات مالی حساب‌های خود را ثبت کنید.</p>
+                    </div>
+                </div>
+
+                <form id="money-operation-form">
+
+                    <div class="form-group">
+                        <label for="operation-type" data-i18n="operationType">نوع عملیات</label>
+                        <select id="operation-type" required>
+                            <option value="deposit" data-i18n="deposit">واریز</option>
+                            <option value="withdrawal" data-i18n="withdrawal">برداشت</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation-account" data-i18n="operationAccount">حساب موردنظر</label>
+                        <select id="operation-account" required>
+                            <option value="" data-i18n="selectAccount">انتخاب حساب</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation-amount" data-i18n="operationAmount">مبلغ</label>
+                        <input
+                            type="number"
+                            id="operation-amount"
+                            placeholder="مبلغ را وارد کنید"
+                            data-i18n-placeholder="amountPlaceholder"
+                            min="1"
+                            step="1"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operation-date" data-i18n="operationDate">تاریخ عملیات</label>
+                        <input type="date" id="operation-date" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="operation-description" data-i18n="description">توضیحات</label>
+                        <input
+                            type="text"
+                            id="operation-description"
+                            placeholder="توضیحات بیشتر..."
+                            data-i18n-placeholder="descriptionPlaceholder">
+                    </div>
+
+                    <div class="form-actions full-width">
+                        <button type="submit" class="submit-operation-btn" data-i18n="submitOperation">
+                            ثبت عملیات
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Account Operations History -->
+            <section class="dashboard-card account-history-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="accountHistory">تاریخچه عملیات حساب‌ها</h3>
+                        <p data-i18n="accountHistoryDescription">فهرست واریزها و برداشت‌های انجام‌شده</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-i18n="operationType">نوع عملیات</th>
+                                <th data-i18n="operationAccount">حساب موردنظر</th>
+                                <th data-i18n="amount">مبلغ</th>
+                                <th data-i18n="operationDate">تاریخ عملیات</th>
+                                <th data-i18n="description">توضیحات</th>
+                                <th data-i18n="actions">عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="account-history-list">
+                            <!-- Rendered by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="history-empty-state" hidden>
+                    <span>⇄</span>
+                    <h3 data-i18n="noHistory">هنوز عملیات مالی ثبت نشده است.</h3>
+                    <p data-i18n="noHistoryDescription">
+                        واریز یا برداشت جدیدی برای حساب‌های خود ثبت کنید.
+                    </p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="finora_wallet.js"></script>
+
+</body>
+</html>

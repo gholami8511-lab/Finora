@@ -1,0 +1,651 @@
+/* =========================================
+   FINORA - FINANCIAL ANALYSIS
+   Synced with Dashboard, Transactions, Wallet & Categories
+   Mobile-Friendly | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Layout & Welcome */
+.analysis-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.analysis-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+.analysis-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.analysis-welcome h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.analysis-welcome p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.analysis-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.control-group select {
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.control-group select:focus {
+    border-color: var(--primary);
+}
+
+/* 2. KPI Summary Grid */
+.analysis-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.kpi-badge {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px !important;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--primary) !important;
+    white-space: nowrap;
+}
+
+.kpi-badge.warning {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warning) !important;
+}
+
+.kpi-badge.danger {
+    background: rgba(248, 113, 113, 0.14);
+    color: var(--expense) !important;
+}
+
+/* 3. End-of-Month Projection Card */
+.projection-status-badge {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.projection-status-badge.warning {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--warning);
+}
+
+.projection-status-badge.danger {
+    background: rgba(248, 113, 113, 0.14);
+    color: var(--expense);
+}
+
+.projection-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.projection-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.projection-item span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.projection-item strong {
+    font-size: 15px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.projection-progress-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.projection-progress-labels {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+}
+
+.projection-progress-labels span {
+    color: var(--muted);
+}
+
+.projection-progress-labels strong {
+    color: var(--primary);
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+    transition: width 0.4s ease, background 0.3s ease;
+}
+
+.progress-fill.warning {
+    background: var(--warning);
+}
+
+.progress-fill.danger {
+    background: var(--expense);
+}
+
+/* 4. Charts Grid */
+.analysis-charts-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+}
+
+.chart-legend {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.legend-item.income .legend-dot {
+    background: var(--income);
+}
+
+.legend-item.expense .legend-dot {
+    background: var(--expense);
+}
+
+/* Bar Chart Container */
+.bar-chart-container {
+    width: 100%;
+    min-height: 250px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 16px 14px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.bar-chart-container[hidden] {
+    display: none !important;
+}
+
+.bar-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 12px;
+    align-items: end;
+    min-width: 320px;
+    height: 210px;
+}
+
+.bar-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+}
+
+.bar-pair {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    height: 170px;
+}
+
+.chart-bar {
+    width: 14px;
+    min-height: 4px;
+    border-radius: 5px 5px 2px 2px;
+    transition: height 0.35s ease, filter 0.2s ease;
+}
+
+.chart-bar:hover {
+    filter: brightness(1.15);
+}
+
+.chart-bar.income {
+    background: var(--income);
+}
+
+.chart-bar.expense {
+    background: var(--expense);
+}
+
+.bar-label {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* Donut Chart & Breakdown */
+.donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.donut-layout[hidden] {
+    display: none !important;
+}
+
+.donut-chart {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background: conic-gradient(var(--border) 0deg 360deg);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin: 0 auto;
+    position: relative;
+}
+
+.donut-center {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    gap: 4px;
+}
+
+.donut-center span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.donut-center strong {
+    font-size: 12.5px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.breakdown-list {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.breakdown-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+.breakdown-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text);
+    font-weight: 600;
+    min-width: 0;
+}
+
+.breakdown-color {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.breakdown-value {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+/* 5. Details Grid (Income Sources & Comparison) */
+.analysis-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.income-bars-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.income-bars-list[hidden] {
+    display: none !important;
+}
+
+.income-bar-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.income-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 12.5px;
+}
+
+.income-bar-meta strong {
+    color: var(--text);
+}
+
+.income-bar-meta span {
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.income-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg);
+    overflow: hidden;
+}
+
+.income-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--income);
+    transition: width 0.35s ease;
+}
+
+/* Period Comparison */
+.comparison-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.comparison-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.comparison-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.comparison-info span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.comparison-info strong {
+    font-size: 14px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.comparison-change {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.comparison-change.positive {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--income);
+}
+
+.comparison-change.negative {
+    background: rgba(248, 113, 113, 0.14);
+    color: var(--expense);
+}
+
+.comparison-change.neutral {
+    background: rgba(148, 163, 184, 0.14);
+    color: var(--muted);
+}
+
+/* 6. Smart Insights */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.insight-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 15px 16px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text);
+}
+
+.insight-card.warning {
+    border-inline-start-color: var(--warning);
+}
+
+.insight-card.danger {
+    border-inline-start-color: var(--expense);
+}
+
+/* 7. Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    padding: 32px 18px;
+    color: var(--muted);
+}
+
+.empty-state[hidden] {
+    display: none !important;
+}
+
+.empty-state span {
+    font-size: 28px;
+    color: var(--primary);
+}
+
+.empty-state h3 {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.empty-state p {
+    font-size: 12.5px;
+}
+
+/* 8. Responsive - Tablet */
+@media screen and (max-width: 1100px) {
+    .analysis-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .analysis-charts-grid,
+    .analysis-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 9. Responsive - Mobile */
+@media screen and (max-width: 768px) {
+    .analysis-content {
+        gap: 18px;
+    }
+
+    .analysis-welcome {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .analysis-controls {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .control-group {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .control-group select {
+        flex: 1;
+    }
+
+    .analysis-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .projection-stats,
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .donut-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .donut-chart {
+        width: 150px;
+        height: 150px;
+    }
+
+    .donut-center {
+        width: 104px;
+        height: 104px;
+    }
+
+    .breakdown-row,
+    .income-bar-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+}
+
+/* 10. Responsive - Small Mobile */
+@media screen and (max-width: 480px) {
+    .analysis-kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparison-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

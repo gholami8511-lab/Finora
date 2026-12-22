@@ -1,0 +1,259 @@
+/* =========================================
+   FINORA - SETTINGS
+   Synced with Dashboard & All Modules
+   Mobile-Friendly | RTL/LTR | Dark/Light
+========================================= */
+
+/* 1. Layout */
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+.settings-content .dashboard-card {
+    margin-bottom: 0;
+}
+
+/* 2. Status Toast Message */
+.settings-toast {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.settings-toast.error {
+    background: rgba(248, 113, 113, 0.14);
+    border-color: var(--expense);
+    color: var(--expense);
+}
+
+.settings-toast[hidden] {
+    display: none !important;
+}
+
+/* 3. Forms Grid */
+.settings-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.settings-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-form-grid .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.settings-form-grid label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.settings-form-grid input[type="text"],
+.settings-form-grid input[type="email"],
+.settings-form-grid input[type="number"],
+.settings-form-grid select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.settings-form-grid input:focus,
+.settings-form-grid select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+.settings-form-grid input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.settings-form-grid select option {
+    background: var(--card);
+    color: var(--text);
+}
+
+/* Toggle Switch Row */
+.switch-group {
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: 500 !important;
+    color: var(--text);
+}
+
+.toggle-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.toggle-text {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* 4. Form Actions */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.save-settings-btn {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.save-settings-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* 5. Data Management & Backup */
+.data-actions-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.data-action-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.data-action-box:hover {
+    border-color: var(--primary);
+}
+
+.data-action-box.danger {
+    border-color: rgba(248, 113, 113, 0.35);
+}
+
+.data-action-box.danger:hover {
+    border-color: var(--expense);
+}
+
+.data-action-box h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.data-action-box p {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.secondary-action-btn,
+.danger-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: var(--transition);
+}
+
+.secondary-action-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.secondary-action-btn:hover {
+    background: rgba(16, 185, 129, 0.12);
+    transform: translateY(-2px);
+}
+
+.danger-action-btn {
+    background: rgba(248, 113, 113, 0.12);
+    color: var(--expense);
+    border: 1px solid var(--expense);
+}
+
+.danger-action-btn:hover {
+    filter: brightness(1.15);
+    transform: translateY(-2px);
+}
+
+/* 6. Responsive - Mobile */
+@media screen and (max-width: 768px) {
+    .settings-content {
+        gap: 18px;
+    }
+
+    .settings-form-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .data-action-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .secondary-action-btn,
+    .danger-action-btn,
+    .save-settings-btn {
+        width: 100%;
+    }
+}

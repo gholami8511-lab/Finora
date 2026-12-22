@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1120">
+
+    <title>Finora | تحلیل مالی</title>
+
+    <meta name="description" content="Finora - تحلیل هوشمند درآمد، الگوهای هزینه، نرخ پس‌انداز و پیش‌بینی مالی">
+
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Dashboard & Global Styles -->
+    <link rel="stylesheet" href="finora_Dashboard.css">
+
+    <!-- Analysis Specific Styles -->
+    <link rel="stylesheet" href="finora_Analysis.css">
+</head>
+
+<body>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-top">
+            <div class="logo">
+                <h1>FINORA</h1>
+                <span>Personal Finance</span>
+            </div>
+
+            <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="بستن منو">
+                ×
+            </button>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="finora_Dashboard.html" class="nav-item">
+                <span>▦</span>
+                <span data-i18n="dashboard">داشبورد</span>
+            </a>
+
+            <a href="finora_Transaction.html" class="nav-item">
+                <span>⇄</span>
+                <span data-i18n="transactions">تراکنش‌ها</span>
+            </a>
+
+            <a href="finora_wallet.html" class="nav-item">
+                <span>▣</span>
+                <span data-i18n="accounts">حساب‌ها و کیف پول‌ها</span>
+            </a>
+
+            <!-- Categories Dropdown Menu -->
+            <div class="nav-dropdown">
+                <div class="nav-item nav-dropdown-toggle">
+                    <a href="finora_Categories.html?tab=all" class="nav-toggle-main">
+                        <span>◈</span>
+                        <span data-i18n="categories">دسته‌بندی‌ها</span>
+                    </a>
+                    <button type="button" class="nav-arrow-btn" onclick="this.closest('.nav-dropdown').classList.toggle('open')" aria-label="باز کردن زیرمنو">
+                        <span class="nav-arrow">▾</span>
+                    </button>
+                </div>
+
+                <div class="nav-submenu">
+                    <a href="finora_Categories.html?tab=all" class="nav-subitem" data-i18n="navAllCategories">همه دسته‌بندی‌ها</a>
+                    <a href="finora_Categories.html?tab=expense" class="nav-subitem" data-i18n="navExpenseCategories">دسته‌های هزینه</a>
+                    <a href="finora_Categories.html?tab=income" class="nav-subitem" data-i18n="navIncomeCategories">دسته‌های درآمد</a>
+                </div>
+            </div>
+
+            <a href="finora_Analysis.html" class="nav-item active">
+                <span>▥</span>
+                <span data-i18n="analysis">تحلیل مالی</span>
+            </a>
+
+            <a href="finora_Reports.html" class="nav-item">
+                <span>▤</span>
+                <span data-i18n="reports">گزارش‌های مالی</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="finora_settings.html" class="nav-item">
+                <span>⚙</span>
+                <span data-i18n="settings">تنظیمات</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+
+        <!-- ================= TOPBAR ================= -->
+        <header class="topbar">
+
+            <div class="topbar-start">
+                <button type="button" class="menu-toggle-btn" id="menu-toggle-btn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="page-title">
+                    <h2 data-i18n="analysis">تحلیل مالی</h2>
+                    <p data-i18n="analysisDescription">بررسی عمیق روند درآمد، الگوهای هزینه و سلامت مالی شما</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <button type="button" class="language-btn" id="language-btn">
+                    EN
+                </button>
+
+                <button type="button" class="theme-btn">
+                    تم روشن
+                </button>
+
+                <div class="notification-wrapper" id="notification-wrapper">
+                    <button type="button" class="notification-btn" id="notification-btn" aria-expanded="false">
+                        <span data-i18n="notifications">اعلان‌ها</span>
+                        <span class="notification-badge" id="notification-badge" hidden>۰</span>
+                    </button>
+
+                    <div class="notification-dropdown" id="notification-panel" hidden>
+                        <div class="notification-dropdown-header">
+                            <strong data-i18n="notifications">اعلان‌ها</strong>
+                        </div>
+                        <div class="notification-list" id="notification-list"></div>
+                    </div>
+                </div>
+
+                <div class="user-profile">
+                    <span class="user-avatar" id="topbar-user-avatar">U</span>
+                    <span id="topbar-user-name" data-i18n="user">کاربر</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= ANALYSIS CONTENT ================= -->
+        <section class="analysis-content">
+
+            <!-- Welcome & Filters -->
+            <section class="analysis-welcome">
+
+                <div>
+                    <h2 data-i18n="analysisOverviewTitle">شاخص‌ها و تحلیل رفتار مالی</h2>
+                    <p data-i18n="analysisOverviewDesc">
+                        عملکرد مالی خود را در بازه‌های مختلف مقایسه کنید و نقاط قابل بهبود را بشناسید.
+                    </p>
+                </div>
+
+                <div class="analysis-controls">
+                    <div class="control-group">
+                        <label for="analysis-period" data-i18n="period">بازه زمانی:</label>
+                        <select id="analysis-period">
+                            <option value="current-month" data-i18n="currentMonth">ماه جاری</option>
+                            <option value="last-3-months" data-i18n="last3Months">۳ ماه اخیر</option>
+                            <option value="last-6-months" data-i18n="last6Months">۶ ماه اخیر</option>
+                            <option value="last-year" data-i18n="lastYear">یک سال اخیر</option>
+                            <option value="all" data-i18n="allTime">کل دوره</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="analysis-account" data-i18n="account">حساب:</label>
+                        <select id="analysis-account">
+                            <option value="all" data-i18n="allAccounts">همه حساب‌ها</option>
+                        </select>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= KPI SUMMARY CARDS ================= -->
+            <section class="analysis-kpi-grid">
+
+                <!-- Savings Rate -->
+                <article class="summary-card balance-card">
+                    <div class="card-header">
+                        <h3 data-i18n="savingsRate">نرخ پس‌انداز</h3>
+                        <span class="kpi-badge" id="savings-rate-badge">---</span>
+                    </div>
+                    <h2 id="kpi-savings-rate">۰٪</h2>
+                    <p id="kpi-savings-desc" data-i18n="savingsRateDesc">درصد درآمد باقی‌مانده در این بازه</p>
+                </article>
+
+                <!-- Daily Average Expense -->
+                <article class="summary-card expense-card">
+                    <div class="card-header">
+                        <h3 data-i18n="dailyAvgExpense">میانگین هزینه روزانه</h3>
+                        <span>↘</span>
+                    </div>
+                    <h2 id="kpi-daily-expense">۰ ریال (۰ تومان)</h2>
+                    <p id="kpi-monthly-avg-desc" data-i18n="dailyAvgExpenseDesc">میانگین مخارج در هر روز</p>
+                </article>
+
+                <!-- Expense to Income Ratio -->
+                <article class="summary-card">
+                    <div class="card-header">
+                        <h3 data-i18n="expenseToIncomeRatio">نسبت هزینه به درآمد</h3>
+                        <span>▥</span>
+                    </div>
+                    <h2 id="kpi-expense-ratio">۰٪</h2>
+                    <p id="kpi-ratio-desc" data-i18n="expenseToIncomeDesc">سهم مخارج از کل درآمد دوره</p>
+                </article>
+
+                <!-- Largest Expense -->
+                <article class="summary-card income-card">
+                    <div class="card-header">
+                        <h3 data-i18n="largestExpense">بزرگ‌ترین هزینه دوره</h3>
+                        <span>◈</span>
+                    </div>
+                    <h2 id="kpi-largest-expense">۰ ریال (۰ تومان)</h2>
+                    <p id="kpi-largest-expense-title">---</p>
+                </article>
+
+            </section>
+
+            <!-- ================= END-OF-MONTH PROJECTION ================= -->
+            <section class="dashboard-card projection-card">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="monthProjectionTitle">وضعیت مصرف و پیش‌بینی پایان ماه</h3>
+                        <p data-i18n="monthProjectionDesc">برآورد هزینه‌ها تا پایان ماه جاری بر اساس الگوی خرج روزانه شما</p>
+                    </div>
+                    <span class="projection-status-badge" id="projection-status-badge">---</span>
+                </div>
+
+                <div class="projection-stats">
+                    <div class="projection-item">
+                        <span data-i18n="spentSoFar">هزینه تا امروز</span>
+                        <strong id="projection-spent-so-far">۰ ریال (۰ تومان)</strong>
+                    </div>
+                    <div class="projection-item">
+                        <span data-i18n="estimatedMonthEnd">پیش‌بینی کل هزینه ماه</span>
+                        <strong id="projection-estimated-total">۰ ریال (۰ تومان)</strong>
+                    </div>
+                    <div class="projection-item">
+                        <span data-i18n="projectedBalance">مانده پیش‌بینی‌شده ماه</span>
+                        <strong id="projection-estimated-balance">۰ ریال (۰ تومان)</strong>
+                    </div>
+                </div>
+
+                <div class="projection-progress-wrapper">
+                    <div class="projection-progress-labels">
+                        <span data-i18n="incomeUsageProgress">میزان مصرف درآمد ماه جاری</span>
+                        <strong id="projection-usage-percent">۰٪</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="projection-progress-bar" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ================= CHARTS GRID ================= -->
+            <section class="analysis-charts-grid">
+
+                <!-- Monthly Income vs Expense Trend -->
+                <article class="dashboard-card trend-chart-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 data-i18n="monthlyTrendTitle">روند ماهانه درآمد و هزینه</h3>
+                            <p data-i18n="monthlyTrendDesc">مقایسه مجموع درآمد و مخارج در ۶ ماه اخیر</p>
+                        </div>
+
+                        <div class="chart-legend">
+                            <span class="legend-item income">
+                                <i class="legend-dot"></i>
+                                <span data-i18n="income">درآمد</span>
+                            </span>
+                            <span class="legend-item expense">
+                                <i class="legend-dot"></i>
+                                <span data-i18n="expense">هزینه</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="bar-chart-container" id="monthly-trend-chart">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="empty-state" id="trend-empty-state" hidden>
+                        <span>▥</span>
+                        <h3 data-i18n="noAnalysisData">داده‌ای برای نمایش وجود ندارد.</h3>
+                        <p data-i18n="noAnalysisDataHint">پس از ثبت تراکنش‌ها، نمودار روند ماهانه اینجا ترسیم می‌شود.</p>
+                    </div>
+                </article>
+
+                <!-- Category Expense Breakdown -->
+                <article class="dashboard-card category-chart-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 data-i18n="expenseBreakdownTitle">تفکیک هزینه‌ها بر اساس دسته‌بندی</h3>
+                            <p data-i18n="expenseBreakdownDesc">سهم هر دسته از کل مخارج بازه انتخاب‌شده</p>
+                        </div>
+                    </div>
+
+                    <div class="donut-layout" id="expense-donut-layout">
+                        <div class="donut-chart" id="expense-donut-chart">
+                            <div class="donut-center">
+                                <span data-i18n="totalExpenseLabel">کل هزینه</span>
+                                <strong id="donut-total-expense">۰</strong>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-list" id="expense-breakdown-list">
+                            <!-- Rendered by JS -->
+                        </div>
+                    </div>
+
+                    <div class="empty-state" id="expense-breakdown-empty" hidden>
+                        <span>◈</span>
+                        <h3 data-i18n="noExpenseData">هزینه‌ای در این بازه ثبت نشده است.</h3>
+                        <p data-i18n="noExpenseDataHint">با ثبت هزینه‌ها، سهم هر دسته‌بندی اینجا نمایش داده می‌شود.</p>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= INCOME SOURCES & PERIOD COMPARISON ================= -->
+            <section class="analysis-details-grid">
+
+                <!-- Income Breakdown -->
+                <article class="dashboard-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 data-i18n="incomeBreakdownTitle">سهم منابع درآمدی</h3>
+                            <p data-i18n="incomeBreakdownDesc">ترکیب درآمدهای ثبت‌شده در بازه انتخاب‌شده</p>
+                        </div>
+                    </div>
+
+                    <div class="income-bars-list" id="income-breakdown-list">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="empty-state" id="income-breakdown-empty" hidden>
+                        <span>↗</span>
+                        <h3 data-i18n="noIncomeData">درآمدی در این بازه ثبت نشده است.</h3>
+                        <p data-i18n="noIncomeDataHint">با ثبت درآمدها، تفکیک منابع درآمدی اینجا نمایش داده می‌شود.</p>
+                    </div>
+                </article>
+
+                <!-- Period Comparison -->
+                <article class="dashboard-card">
+                    <div class="section-header">
+                        <div>
+                            <h3 data-i18n="periodComparisonTitle">مقایسه با ماه گذشته</h3>
+                            <p data-i18n="periodComparisonDesc">تغییرات درآمد، هزینه و پس‌انداز نسبت به ماه قبل</p>
+                        </div>
+                    </div>
+
+                    <div class="comparison-list" id="period-comparison-list">
+                        <!-- Rendered by JS -->
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ================= SMART INSIGHTS ================= -->
+            <section class="dashboard-card smart-insights-section">
+
+                <div class="section-header">
+                    <div>
+                        <h3 data-i18n="smartInsightsTitle">تحلیل‌ها و پیشنهادهای هوشمند مالی</h3>
+                        <p data-i18n="smartInsightsDesc">نتیجه‌گیری‌های خودکار بر اساس رفتار مالی ثبت‌شده شما</p>
+                    </div>
+                </div>
+
+                <div class="insights-grid" id="smart-insights-list">
+                    <!-- Rendered by JS -->
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="finora_Analysis.js"></script>
+
+</body>
+</html>
